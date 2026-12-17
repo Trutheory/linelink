@@ -1189,6 +1189,8 @@
 
 其实在构思这个的时候，因为我怕没搞好还找了一些朋友帮我测试找问题，虽然只想给你一个人看的但是我怕做的太烂了……我一边调样式一边偷偷在想，你看到那些选项和结局的时候会是什么表情和想法......会不会觉得我太奇怪了，或者是让人窒息呢？其实我单纯只是想玩带点心理恐怖的东西而已也没有真的想怎么样（）就算你真的拒绝和不喜欢我都没关系，毕竟被我这种人缠上也是怪麻烦和没招的（（不过都能看到这个了，你应该没有拒绝我对吧！真是谢谢你了喵（
 还有就是感觉做完之后再回看我的中二人格和尴尬症人格在疯狂打架。补药笑我。。。。。。我会哭的（擦不存在的眼泪ing
+
+额外的额外：上面是一个月前写的，我也没想到上个月整完这个就有点发狂了（？）就开始问你怎么想的了（（当个乐子看喵
 `;
 
 
@@ -1200,7 +1202,6 @@
         chapter: "CHAPTER 01",
         divergence: "1.048596%",
         tag: "# WORLDLINE_INIT",
-        cg: "“在无数个 0 与 1 构成的日常里，<br>只有与你同频的瞬间，被我标成了高优先级。”",
         speaker: "我",
         text: "欢迎来到这个观测界面。在继续往下看之前，先测试一下我们之间的电波是否同步吧——",
         next: "ch1_q1"
@@ -1211,7 +1212,6 @@
         chapter: "CHAPTER 01",
         divergence: "1.048596%",
         tag: "# O(1)_HEARTBEAT",
-        cg: "“别人在卷算法的时间复杂度，<br>而对你心动，只需要 O(1)。”",
         speaker: "我",
         text: "【第一问】你觉得我今天突然发这个网页给你，是想干嘛？",
         choices: [
@@ -1240,7 +1240,7 @@
         tag: "# DEAD_END_01",
         cg: "“除了你以外，这个程序的接收者指针永远是 NULL。<br>不准再看别的地方了。”",
         speaker: "？？？",
-        text: "【BAD END 01：独占欲溢出】—— 快读档重选，没存档的话就乖乖从头再来吧。",
+        text: "【BAD END 01：】—— 快读档重选，没存档的话就乖乖从头再来吧。",
         choices: [
           { text: "↻ 读取存档 (LOAD)", action: "openLoad" },
           { text: "↺ 未存档 · 从世界线起点重来 (RESTART)", action: "restartGame" }
@@ -1252,9 +1252,9 @@
         chapter: "CHAPTER 02",
         divergence: "1.048596%",
         tag: "# FINAL_SYNC_CHECK",
-        cg: "“走到这里说明前面的选项你都答对啦，<br>但在开启现实世界线之前，我还想向你确认最后一件事……”",
+        cg: "“答对啦，<br>我还想向你确认最后一件事……”",
         speaker: "我",
-        text: "【第二问】在揭晓最终惊喜之前，老实回答我——你……喜欢我吗？",
+        text: "【第二问】老实回答我——你真的喜欢我吗？",
         choices: [
           { text: "A. 喜欢，超级喜欢", next: "ch3_window" },
           { text: "B. 觉得你人挺好的，算很合拍的朋友吧", next: "bad2_1" },
@@ -1269,9 +1269,9 @@
         chapter: "ERR // HEART_SYNC_FAILED",
         divergence: "-3.141592%",
         tag: "# REJECTION_DETECTED",
-        cg: "“‘朋友’？‘不确定’？‘沉默’？<br>……明明平时都这样互动了，都走到这一步了，你居然还想往后退吗...”",
+        cg: "“‘朋友’？‘不确定’？‘沉默’？<br>……都走到这一步了，你居然还想往后退吗...”",
         speaker: "？？？",
-        text: "错误的响应。世界线开始向你坍缩——",
+        text: "错误的响应。",
         next: "bad2_2"
       },
       bad2_2: {
@@ -1317,14 +1317,14 @@
         chapter: "FINAL CHAPTER",
         divergence: "1.048596%",
         tag: "# TRUE_ROUTE_DECISION",
-        cg: "“礼物已经送到你手里啦。<br>现在，请当着我的面按下你的最终选择。”",
+        cg: "“花与信都是为你准备的。<br>现在，请当着我的面按下你的最终选择。”",
         speaker: "我",
         text: "我喜欢你。可以和我正式交往吗（请当着我的面选择哦）",
         choices: [
-          { text: "❤ 同意（给面前的人一个拥抱）", next: "true_end" },
+          { text: "❤ 同意（接下花和信，给面前的人一个拥抱）", next: "true_end" },
           { text: "✕ 拒绝（转身回头）", action: "finalGravity" },
           { text: "… 让我再考虑一下", action: "finalGravity" },
-          { text: "？ 假装刚才什么都没发生", action: "finalGravity" }
+          { text: "？ 假装什么都没发生", action: "finalGravity" }
         ]
       },
 
@@ -1334,7 +1334,7 @@
         tag: "# HAPPY_ENDING_UNLOCKED",
         cg: "“★ TRUE END：专属协议已成功编译 ★<br>从屏幕里的代码到现实里的拥抱”",
         speaker: "我",
-        text: "谢谢你走向我！别光盯着手机屏幕啦，请看着我哦 ！♥（再次点击屏幕可返回首页）",
+        text: "谢谢你选择了我w（再次点击屏幕可返回首页）",
         next: "unlock_title_extra"
       }
     };
@@ -1532,9 +1532,21 @@
 
       document.getElementById("hud-chapter").innerText = node.chapter;
       document.getElementById("hud-divergence").innerText = node.divergence;
-      document.getElementById("cg-tag").innerText = node.tag;
-      document.getElementById("cg-content").innerHTML = node.cg;
       document.getElementById("vn-speaker").innerText = node.speaker;
+
+      const cgFrame = document.getElementById("cg-frame");
+      const cgTag = document.getElementById("cg-tag");
+      const cgContent = document.getElementById("cg-content");
+      if (node.cg && node.cg.trim()) {
+        cgFrame.style.display = "";
+        cgTag.innerText = node.tag || "";
+        cgTag.style.display = node.tag ? "" : "none";
+        cgContent.innerHTML = node.cg;
+      } else {
+        cgFrame.style.display = "none";
+        cgTag.innerText = "";
+        cgContent.innerHTML = "";
+      }
 
       if (!fromLoad) {
         historyLog.push({ speaker: node.speaker, text: node.text });
