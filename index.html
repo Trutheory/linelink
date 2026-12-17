@@ -1203,65 +1203,27 @@
         cg: "“在无数个 0 与 1 构成的日常里，<br>只有与你同频的瞬间，被我标成了高优先级。”",
         speaker: "我",
         text: "欢迎来到这个观测界面。在继续往下看之前，先测试一下我们之间的电波是否同步吧——",
-        next: "q1_intro"
+        next: "ch1_q1"
       },
-      q1_intro: {
+
+      /* --- 第一问：找他测网站的理由 --- */
+      ch1_q1: {
         chapter: "CHAPTER 01",
         divergence: "1.048596%",
-        tag: "# SYNC_TEST_01",
-        cg: "“系统提示：接下来的每个选项都会影响世界线走向，<br>建议随时点击下方的 [SAVE] 存档哦。”",
-        speaker: "系统",
-        text: "【第一问】平时和我聊天、或者一起吐槽日常的时候，你的真实感受是？",
+        tag: "# O(1)_HEARTBEAT",
+        cg: "“别人在卷算法的时间复杂度，<br>而对你心动，只需要 O(1)。”",
+        speaker: "我",
+        text: "【第一问】你觉得我今天突然发这个网页给你，是想干嘛？",
         choices: [
-          { text: "A. 感觉很合得来，每次都很开心", next: "ch2_1" },
-          { text: "B. 也就一般般吧，当普通同学处", next: "bad1_1" },
-          { text: "C. 其实我根本没怎么在意过", next: "bad1_1" }
+          { text: "A. 让我帮你测前端页面的 Bug", next: "bad1_1" },
+          { text: "B. 肯定是在酝酿一个蓄谋已久的惊喜", next: "ch2_q2" },
+          { text: "C. 群发给所有好友的小游戏", next: "bad1_1" },
+          { text: "D. 闲的没事干", next: "bad1_1" }
         ]
       },
 
       /* --- 心理恐怖分支 1（第一问选错） --- */
       bad1_1: {
-        horror: true,
-        chapter: "ERR // 0x0000DEAD",
-        divergence: "0.000000%",
-        tag: "# MEMORY_CORRUPTED",
-        cg: "“普通同学？没在意过？<br>……怎么可能呢。你明明每次都有认真回复我。”",
-        speaker: "？？？",
-        text: "是不是手滑按错了？这种回答，系统是不会允许它成立的哦。",
-        next: "bad1_2"
-      },
-      bad1_2: {
-        horror: true,
-        chapter: "ERR // GRAVITY_LOCK",
-        divergence: "-6.666666%",
-        tag: "# DEAD_END_01",
-        cg: "“既然记忆出现了偏差，那就把你的时间线锁死在这里好了。<br>直到你想起来为止。”",
-        speaker: "？？？",
-        text: "【BAD END 01：被囚禁的电波】—— 有存档就读档，没存档就只能从头开始观测了哦。",
-        choices: [
-          { text: "↻ 读取存档 (LOAD)", action: "openLoad" },
-          { text: "↺ 未存档 · 从世界线起点重来 (RESTART)", action: "restartGame" }
-        ]
-      },
-
-      /* --- 正常主线第二章 --- */
-      ch2_1: {
-        chapter: "CHAPTER 02",
-        divergence: "1.048596%",
-        tag: "# O(1)_HEARTBEAT",
-        cg: "“别人在卷算法的时间复杂度，<br>而对你心动，只需要 O(1)。”",
-        speaker: "我",
-        text: "电波同步率 100%！那再问你第二个问题——你觉得我今天突然发这个网页给你，是想干嘛？",
-        choices: [
-          { text: "A. 让我帮你测前端页面的 Bug", next: "bad2_1" },
-          { text: "B. 肯定是在酝酿一个蓄谋已久的惊喜", next: "ch3_1" },
-          { text: "C. 群发给所有好友的小游戏", next: "bad2_1" },
-          { text: "D. 闲的没事干", next: "bad2_1" }
-        ]
-      },
-
-      /* --- 心理恐怖分支 2（第二问选错） --- */
-      bad2_1: {
         horror: true,
         chapter: "ERR // OVERFLOW",
         divergence: "0.131400%",
@@ -1269,40 +1231,40 @@
         cg: "“群发？测 Bug？<br>明明只是为了你而诞生的产物，你居然以为我会这么随便发给其他人”",
         speaker: "？？？",
         text: "眼里只有你的程序，却被当成了普通群发……好让人伤心啊。",
-        next: "bad2_2"
+        next: "bad1_2"
       },
-      bad2_2: {
+      bad1_2: {
         horror: true,
         chapter: "ERR // NULL_POINTER",
         divergence: "-9.999999%",
-        tag: "# DEAD_END_02",
+        tag: "# DEAD_END_01",
         cg: "“除了你以外，这个程序的接收者指针永远是 NULL。<br>不准再看别的地方了。”",
         speaker: "？？？",
-        text: "【BAD END 02：独占欲溢出】—— 快读档重选，没存档的话就乖乖从头再来吧。",
+        text: "【BAD END 01：独占欲溢出】—— 快读档重选，没存档的话就乖乖从头再来吧。",
         choices: [
           { text: "↻ 读取存档 (LOAD)", action: "openLoad" },
           { text: "↺ 未存档 · 从世界线起点重来 (RESTART)", action: "restartGame" }
         ]
       },
 
-      /* --- 第三问 --- */
-      ch3_1: {
-        chapter: "CHAPTER 03",
+      /* --- 第二问：喜不喜欢我 --- */
+      ch2_q2: {
+        chapter: "CHAPTER 02",
         divergence: "1.048596%",
         tag: "# FINAL_SYNC_CHECK",
         cg: "“走到这里说明前面的选项你都答对啦，<br>但在开启现实世界线之前，我还想向你确认最后一件事……”",
         speaker: "我",
-        text: "【第三问】在揭晓最终惊喜之前，老实回答我——你……喜欢我吗？",
+        text: "【第二问】在揭晓最终惊喜之前，老实回答我——你……喜欢我吗？",
         choices: [
-          { text: "A. 喜欢，超级喜欢", next: "ch4_1" },
-          { text: "B. 觉得你人挺好的，算很合拍的朋友吧", next: "bad3_1" },
-          { text: "C. 唔……让我再想想，还不太确定", next: "bad3_1" },
-          { text: "D. 其实并没有那种想法", next: "bad3_1" }
+          { text: "A. 喜欢，超级喜欢", next: "ch3_window" },
+          { text: "B. 觉得你人挺好的，算很合拍的朋友吧", next: "bad2_1" },
+          { text: "C. 唔……让我再想想，还不太确定", next: "bad2_1" },
+          { text: "D. 其实并没有那种想法", next: "bad2_1" }
         ]
       },
 
-      /* --- 心理恐怖分支 3（第三问选错） --- */
-      bad3_1: {
+      /* --- 心理恐怖分支 2（第二问选错） --- */
+      bad2_1: {
         horror: true,
         chapter: "ERR // HEART_SYNC_FAILED",
         divergence: "-3.141592%",
@@ -1310,31 +1272,44 @@
         cg: "“‘朋友’？‘不确定’？‘沉默’？<br>……明明平时都这样互动了，都走到这一步了，你居然还想往后退吗...”",
         speaker: "？？？",
         text: "错误的响应。世界线开始向你坍缩——",
-        next: "bad3_2"
+        next: "bad2_2"
       },
-      bad3_2: {
+      bad2_2: {
         horror: true,
         chapter: "ERR // GRAVITY_SINGULARITY",
         divergence: "-99.9999%",
-        tag: "# DEAD_END_03",
+        tag: "# DEAD_END_02",
         cg: "“只有唯一正确的答案，才能打开通往TRUE END。<br>重来吧。”",
         speaker: "？？？",
-        text: "【BAD END 03：失重坠落】—— 快读档回去重新回答，没存档就只能从头开始了哦。",
+        text: "【BAD END 02：失重坠落】—— 快读档回去重新回答，没存档就只能从头开始了哦。",
         choices: [
           { text: "↻ 读取存档 (LOAD)", action: "openLoad" },
           { text: "↺ 未存档 · 从世界线起点重来 (RESTART)", action: "restartGame" }
         ]
       },
 
-      /* --- 正常主线第四章 -> 触发下楼任务 --- */
-      ch4_1: {
+      /* --- 第三步：引导向窗外看 --- */
+      ch3_window: {
+        chapter: "CHAPTER 03",
+        divergence: "1.048596%",
+        tag: "# LOOK_OUTSIDE",
+        cg: "“走到这里说明你的选项都没有问题哦，<br>接下来……”",
+        speaker: "我",
+        text: "现在，请向窗外看去。",
+        next: "ch4_downstairs"
+      },
+
+      /* --- 第四问：要下楼找我吗（只能选是） --- */
+      ch4_downstairs: {
         chapter: "CHAPTER 04",
         divergence: "1.048596%",
         tag: "# BREAKING_THE_WALL",
-        cg: "“走到这里说明你的选项都没有问题哦，<br>接下来。。。”",
+        cg: "“看到我了吗？<br>有些话只在电子设备里输入输出总觉得不够真诚，所以……”",
         speaker: "我",
-        text: "谢谢你！有些话只在电子设备里输入输出总觉得不够真诚，所以……",
-        next: "trigger_quest"
+        text: "要下楼找我吗？",
+        choices: [
+          { text: "是", next: "trigger_quest" }
+        ]
       },
 
       /* --- 见面解锁后的最终章 --- */
@@ -1412,7 +1387,6 @@
         osc.start();
         osc.stop(now + 0.4);
       } else if (type === "heavyGlitch") {
-        // 最终拒绝与红字崩溃时的双音阶重低音警报失真音效
         [82.41, 77.78].forEach(freq => {
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
@@ -1617,8 +1591,6 @@
         if (!document.getElementById("choice-modal").classList.contains("active")) {
           showChoices(node.choices);
         }
-      } else if (node.next === "trigger_quest") {
-        document.getElementById("quest-modal").classList.add("active");
       } else if (node.next === "unlock_title_extra") {
         returnToTitle();
         showToast("已解锁首页特典：【我的碎碎念】♥");
@@ -1644,12 +1616,13 @@
           } else if (c.action === "restartGame") {
             restartFromBeginning();
           } else if (c.action === "finalGravity") {
-            // 同步开启全局恐怖模式，使背景音乐切换为低频压抑旋律并播放重低音故障声
             document.body.classList.add("horror-mode");
             document.getElementById("hud-chapter").innerText = "ERR // GRAVITY_LOCK";
             document.getElementById("hud-divergence").innerText = "-99.9999%";
             playSfx("heavyGlitch");
             document.getElementById("gravity-final").classList.add("active");
+          } else if (c.next === "trigger_quest") {
+            document.getElementById("quest-modal").classList.add("active");
           } else if (c.next) {
             renderNode(c.next);
           }
